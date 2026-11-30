@@ -1,8 +1,8 @@
 /**
- * Dark Bombastic Evening 2027 — everything the festival has said so far, which
- * is one poster and a ticket page: the dates, the house and where to buy.
- * No bands, no count of bands, no times. Anything not on that poster is left out rather than
- * guessed, and every night says so.
+ * Dark Bombastic Evening 2027 — everything the festival has said so far: the
+ * dates poster, a ticket page, and band announcements as they come. No count of
+ * bands and no times. Anything the festival has not said is left out rather
+ * than guessed, and every night says so.
  */
 export const FESTIVAL_2027 = {
   name: 'Dark Bombastic Evening',
@@ -31,6 +31,21 @@ export const NIGHTS_2027: Night2027[] = [
   { id: 'n1', numeral: 'I', date: '2027-08-12' },
   { id: 'n2', numeral: 'II', date: '2027-08-13' },
   { id: 'n3', numeral: 'III', date: '2027-08-14' },
+];
+
+export interface Band2027 {
+  name: string;
+  /** Genre and country as the announcement prints them. */
+  style: string;
+  country: string;
+  /** The night, once the festival says which; until then the band is just announced. */
+  night?: Night2027['id'];
+}
+
+/** In order of announcement. */
+export const BANDS_2027: Band2027[] = [
+  // Announcement poster, Facebook, late November 2026.
+  { name: 'The 3rd and the Mortal', style: 'Atmospheric Doom Metal', country: 'NOR' },
 ];
 
 /**

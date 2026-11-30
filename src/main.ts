@@ -1,6 +1,6 @@
 import './style.css';
 import { registerSW } from 'virtual:pwa-register';
-import { FESTIVAL_2027 as F, NIGHTS_2027, venueMidnight } from './data';
+import { BANDS_2027, FESTIVAL_2027 as F, NIGHTS_2027, venueMidnight } from './data';
 
 function el<K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -77,10 +77,38 @@ function renderNight(n: (typeof NIGHTS_2027)[number], tonight: string | null): H
   );
 
   const body = el('div', 'night-body');
-  body.append(el('span', 'tba', 'TBA'), el('p', 'night-note', 'Line-up to be announced.'));
+  const bands = BANDS_2027.filter((b) => b.night === n.id);
+  if (bands.length) {
+    const names = el('ul', 'night-bands');
+    for (const b of bands) names.append(el('li', undefined, b.name));
+    body.append(names, el('p', 'night-note', 'More to be announced.'));
+  } else {
+    body.append(el('span', 'tba', 'TBA'), el('p', 'night-note', 'Line-up to be announced.'));
+  }
 
   card.append(flame, head, body);
   return card;
+}
+
+/** Bands the festival has named but not yet given a night. */
+function renderAnnounced(): HTMLElement | null {
+  const unplaced = BANDS_2027.filter((b) => !b.night);
+  if (!unplaced.length) return null;
+  const section = el('section', 'announced');
+  section.setAttribute('aria-labelledby', 'announced-title');
+  const title = el('h2', 'announced-title', 'Announced');
+  title.id = 'announced-title';
+  const list = el('ul', 'bands');
+  for (const b of unplaced) {
+    const item = el('li', 'band');
+    item.append(
+      el('span', 'band-name', b.name),
+      el('span', 'band-style', `${b.style} · ${b.country}`),
+    );
+    list.append(item);
+  }
+  section.append(title, list, el('p', 'announced-note', 'Night not yet announced.'));
+  return section;
 }
 
 function render(root: HTMLElement): void {
@@ -118,8 +146,10 @@ function render(root: HTMLElement): void {
   for (const n of NIGHTS_2027) list.append(renderNight(n, tonight));
   const known = el('p', 'known');
   known.textContent =
-    'That is everything announced so far: the dates, the house and the tickets. ' +
-    'Bands and times will appear here when the festival names them.';
+    'That is everything announced so far. ' +
+    'More bands, their nights and times will appear here when the festival names them.';
+  const announced = renderAnnounced();
+  if (announced) main.append(announced);
   main.append(list, known);
 
   const footer = el('footer', 'foot');

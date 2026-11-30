@@ -6,9 +6,9 @@ RYMA, Alba Iulia, Romania.
 
 **[Open it](https://aoprisan.github.io/dbe2027/)**
 
-It carries only what the festival has announced so far — the dates, three
-nights each marked TBA, and a link to the tickets on eventbook.ro. Bands and
-times get added when the festival names them. This is a fan-made project and is
+It carries only what the festival has announced so far — the dates, the bands
+named so far (The 3rd and the Mortal), three nights each marked TBA until the
+festival places bands on them, and a link to the tickets on eventbook.ro. This is a fan-made project and is
 not affiliated with Dark Bombastic Evening.
 
 The 2026 planner is a separate app with its own repository:
@@ -34,7 +34,7 @@ must be set to deploy from GitHub Actions in the repository settings.
 
 ## Where things live
 
-- [`src/data.ts`](src/data.ts) — the dates, the venue, the links, the nights
+- [`src/data.ts`](src/data.ts) — the dates, the venue, the links, the nights, the bands
 - [`src/main.ts`](src/main.ts) — the page
 - [`src/style.css`](src/style.css) — the palette, taken from the 2027 poster
 - [`scripts/logo-art.mjs`](scripts/logo-art.mjs) — the emblem, as vector art;
